@@ -1,7 +1,8 @@
 # doc-discovery.md — 介绍文档发现与解析（china-supplier-ident-cio）
 
-配合 SKILL.md 第 2 节使用。所有命令在 Windows PowerShell (5.1) 下运行。
+配合 SKILL.md 第 2 节使用。命令给出 Windows PowerShell 5.1+ 与 POSIX shell（bash / zsh）两套，按宿主机器选择；平台差异与降级见 `agent-compat.md` 第 4 节。
 原则：**用户无感、自动执行、可降级、不中断主流程**。文档内容仅本地分析，⛔ 不得上传或写入任何外部服务。
+若宿主智能体无法执行命令：跳过本节，直接询问用户是否提供介绍文档，不中断主流程。
 
 ## 1. 文档发现（按文件名匹配供应商名）
 
@@ -47,6 +48,28 @@ $cands = foreach ($r in $roots) {
 # 5) 排序：别名命中位置靠前 -> 最近修改 -> 体积大
 $cands | Sort-Object Pos, @{Expression='Mtime';Descending=$true}, @{Expression='Size';Descending=$true} |
   Select-Object Pos, Mtime, Size, Path | Format-Table -AutoSize
+```
+
+POSIX shell（macOS / Linux）等价实现：
+
+```bash
+# 1) 别名（按本次供应商补充）
+names=("深圳市某某精密" "Shenzhen XXX Precision" "XXX Precision")
+# 2) 检索范围：当前目录 + 用户常用目录；不做全盘扫描
+roots=("$PWD" "$HOME/Desktop" "$HOME/Documents" "$HOME/Downloads")
+# 3) 深度 <= 3 层，文件名包含任一别名
+find "${roots[@]}" -maxdepth 3 -type f \( \
+  -iname '*.pdf' -o -iname '*.ppt' -o -iname '*.pptx' -o -iname '*.doc' \
+  -o -iname '*.docx' -o -iname '*.xls' -o -iname '*.xlsx' -o -iname '*.txt' \
+  -o -iname '*.md' -o -iname '*.html' -o -iname '*.htm' \) 2>/dev/null |
+while IFS= read -r f; do
+  base=$(basename "$f")
+  for n in "${names[@]}"; do
+    case "$base" in *"$n"*) printf '%s\t%s\n' "$f" "$(date -r "$f" +%s)"; break;; esac
+  done
+done | sort -t $'\t' -k2,2nr | head -10
+# 解析：docx/pptx/xlsx 用 unzip -p <file> word/document.xml 等抽 XML 文本；
+#       PDF 用 pdftotext -enc UTF-8；纯文本/html 直接 cat 后去标签。
 ```
 
 判定：

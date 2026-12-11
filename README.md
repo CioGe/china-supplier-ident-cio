@@ -1,6 +1,6 @@
 # china-supplier-ident-cio
 
-A WorkBuddy skill for **identifying and preliminarily screening Chinese industrial suppliers** for cross-border sourcing. It turns a supplier name and a target market into a single, source-traceable HTML report covering company identity, export capability, target-market compliance, capacity, quality evidence, a weighted admission score, and hard gate decisions.
+An **agent-agnostic skill package** for **identifying and preliminarily screening Chinese industrial suppliers** for cross-border sourcing. It turns a supplier name and a target market into a single, source-traceable HTML report covering company identity, export capability, target-market compliance, capacity, quality evidence, a weighted admission score, and hard gate decisions.
 
 This is a pre-screening tool, not a factory audit, a certificate-authenticity check, or a purchasing decision engine.
 
@@ -49,20 +49,32 @@ china-supplier-ident-cio/
     ├── category-taxonomy.md          # 6 categories, HS chapters, EU/UK/US compliance
     ├── scoring-model.md              # score rules, grades, comparison model, gates
     ├── search-playbook.md            # Chinese-primary search sites, templates, evidence mapping
-    ├── doc-discovery.md              # local intro-document discovery and parsing
+    ├── doc-discovery.md              # local intro-document discovery and parsing (PowerShell + POSIX)
+    ├── agent-compat.md               # cross-agent tool mapping, capability fallbacks, shell notes
     ├── multilingual-glossary.md      # 17-language mapping, search roots, badge terms
     └── report-template*.html         # 17 single-file HTML report templates
 ```
 
+## Agent compatibility
+
+The package uses only the widely supported `SKILL.md` + YAML frontmatter + `references/` structure. It requires four generic capabilities from the host agent:
+
+1. Read local Markdown / HTML files from the package directory.
+2. Web search and page fetching (tool names differ by agent).
+3. Local file read/write (for intro-document discovery and HTML report output).
+4. Ask the user one question at a time.
+
+No proprietary tool names, slash commands, UI panels, or vendor-specific frontmatter fields are used. See `references/agent-compat.md` for the tool-name mapping across common agents (Claude, OpenAI Codex, Cursor, Gemini CLI, WorkBuddy, and generic agents), capability degradation paths, and shell-platform notes.
+
 ## Installation
 
-Install as a WorkBuddy skill:
+The folder is self-contained. Install it according to your agent's skill-loading convention:
 
-1. Download and unzip `china-supplier-ident-cio.zip`.
-2. Copy the folder into `~/.workbuddy/skills/` (user scope) or `<project>/.workbuddy/skills/` (project scope).
-3. Restart WorkBuddy so the skill is registered.
+- **Claude Code / Claude skills:** copy the folder into `~/.claude/skills/` (user scope) or `<project>/.claude/skills/` (project scope), then reload the session.
+- **WorkBuddy:** copy into `~/.workbuddy/skills/` (user) or `<project>/.workbuddy/skills/` (project), then restart.
+- **Other agents:** place the folder wherever the agent loads skills, or add `SKILL.md` to the agent's instruction / context path. If the agent has no skill loader, paste `SKILL.md` into the system prompt and make `references/` available as readable files.
 
-Alternatively, place the folder directly in the skill directory of your WorkBuddy environment.
+Unzip `china-supplier-ident-cio.zip` first if you downloaded the release archive. No runtime dependencies, API keys, or network service accounts are required.
 
 ## Example prompts
 
