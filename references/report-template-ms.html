@@ -1,0 +1,181 @@
+<!-- china-supplier-ident-cio report template: Malay (ms) -->
+<!DOCTYPE html>
+<!--
+  china-supplier-ident-cio report template (brief style, English)
+  Usage: replace every {{placeholder}}; fill tables/lists using the sample rows in comments.
+  No external CSS / JS / fonts / images. Charts use .bar-row CSS bars or inline SVG only.
+  Section 3 "Introduction Document Verification" is conditional: omit the whole section when
+  no document exists, and shift later section numbers up by one (4->3, 5->4, 6->5, 7->6, 8->7).
+  File name: Supplier_Evaluation_<Supplier>_<YYYYMMDD>.html
+-->
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{SUPPLIER}} · Penilaian awal pembekal rentas sempadan · {{DATE}}</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #2563eb;
+    --bg: #ffffff;
+    --soft: #f8fafc;
+    --ok: #16a34a;
+    --warn: #d97706;
+    --bad: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    line-height: 1.65; font-size: 15px; }
+  .page { max-width: 860px; margin: 0 auto; padding: 48px 32px 64px; }
+  header h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: .5px; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0 8px; }
+  .kpi { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .kpi .k { font-size: 12px; color: var(--muted); }
+  .kpi .v { font-size: 17px; font-weight: 600; margin-top: 2px; }
+  h2 { font-size: 18px; margin: 40px 0 14px; padding-left: 10px; border-left: 4px solid var(--accent); }
+  h3 { font-size: 15px; margin: 20px 0 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  tr:nth-child(even) td { background: #fcfcfd; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge.ok { color: var(--ok); background: #ecfdf5; border: 1px solid #a7f3d0; }
+  .badge.warn { color: var(--warn); background: #fffbeb; border: 1px solid #fde68a; }
+  .badge.bad { color: var(--bad); background: #fef2f2; border: 1px solid #fecaca; }
+  ul.findings { padding-left: 20px; }
+  ul.findings li { margin: 8px 0; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 13px; }
+  .bar-label { width: 170px; flex: none; text-align: right; color: var(--muted); }
+  .bar-track { flex: 1; background: #eef2f7; border-radius: 4px; height: 18px; }
+  .bar-fill { height: 100%; border-radius: 4px; background: var(--accent); min-width: 2px; }
+  .bar-fill.target { background: var(--warn); }
+  .bar-value { width: 130px; flex: none; }
+  .srcs { font-size: 12.5px; color: var(--muted); padding-left: 20px; }
+  .srcs li { margin: 4px 0; word-break: break-all; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  @media print { .page { padding: 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>{{SUPPLIER}} · Penilaian pembekal rentas sempadan</h1>
+    <div class="sub">{{ONE_LINER}}</div>
+    <!-- ONE_LINER example: A Chinese precision machining plant producing CNC turned parts, exporting mainly to the EU and North America -->
+    <div class="meta">Tarikh: {{DATE}} | Kategori produk: {{CATEGORY}} | Pasaran sasaran: {{TARGET_MARKETS}} | Peranan kami: {{ROLE}} | Sumber: carian awam di web + maklumat diberikan pengguna</div>
+  </header>
+
+  <section>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Isyarat risiko keseluruhan</div><div class="v"><span class="badge {{RISK_CLASS}}">{{RISK_LEVEL}}</span></div></div>
+      <!-- RISK_CLASS: ok / warn / bad；RISK_LEVEL: Low / Medium / High -->
+      <div class="kpi"><div class="k">Skor kelayakan / gred</div><div class="v">{{SCORE}} · {{SCORE_GRADE}}</div></div>
+      <div class="kpi"><div class="k">Tahun ditubuhkan</div><div class="v">{{FOUNDED}}</div></div>
+      <div class="kpi"><div class="k">Pensijilan utama</div><div class="v">{{QUALS}}</div></div>
+      <div class="kpi"><div class="k">Pasaran eksport</div><div class="v">{{EXPORT_MARKETS}}</div></div>
+      <div class="kpi"><div class="k">Kilang / kapasiti</div><div class="v">{{PLANTS}}</div></div>
+    </div>
+  </section>
+
+  <h2>1. Maklumat asas yang disahkan</h2>
+  <!-- BASIC_TABLE: two columns (Item / Content). Sample rows:
+    <table>
+      <tr><th style="width:190px">Item</th><th>Content</th></tr>
+      <tr><td>Legal name</td><td>... (source: public company registry page)</td></tr>
+      <tr><td>Founded / registered capital</td><td>...</td></tr>
+      <tr><td>Registered address / beneficial owner</td><td>...</td></tr>
+      <tr><td>Entity type</td><td>Factory / integrated manufacturer-trader / trading company (basis: ...)</td></tr>
+      <tr><td>Product & HS code</td><td>... (exact code pending / user-provided)</td></tr>
+      <tr><td>Required compliance items</td><td>By category x target market; write "not found" where applicable</td></tr>
+      <tr><td>Plants / capacity / equipment</td><td>...</td></tr>
+      <tr><td>Quality system</td><td>ISO 9001, IATF 16949 etc.; state "verified / self-declared only"</td></tr>
+      <tr><td>R&D / patents</td><td>...</td></tr>
+      <tr><td>Financials (if listed)</td><td>...</td></tr>
+    </table>
+  -->
+  {{BASIC_TABLE}}
+
+  <h2>2. Rekod eksport dan pelanggan luar negara</h2>
+  <!-- EXPORT_TABLE: five columns. Sample row:
+    <table>
+      <tr><th>Overseas customer / market</th><th>Products supplied</th><th>Year</th><th>Evidence type</th><th>Notes</th></tr>
+      <tr><td>...</td><td>...</td><td>...</td><td>Public info / user-provided</td><td>Certificate holder / EU responsible person etc.</td></tr>
+    </table>
+  -->
+  {{EXPORT_TABLE}}
+    <p class="note">Jenis sumber: "Maklumat awam" = sumber boleh diakses awam (lihat bahagian 8); "Diberikan pengguna" = dinyatakan oleh pengguna, tidak disahkan secara bebas. Jangan sertakan maklumat hubungan pelanggan yang tidak awam.</p>
+
+  <h2>3. Pengesahan dokumen pengenalan syarikat</h2>
+  <!-- DOC_VERIFY: include only when an introduction document exists; otherwise delete this whole section
+       and shift later section numbers up by one.
+       First line: file name + origin (user-provided / locally discovered) + parse status (complete / partial / failed).
+       Four-column table; sample rows:
+    <p>Introduction document: &lt;<filename>&gt; (user-provided, pptx, fully parsed).</p>
+    <table>
+      <tr><th>Document claim</th><th>Location</th><th>Verification</th><th>Public evidence / notes</th></tr>
+      <tr><td>CE certification obtained in 2023 (certificate no. ...)</td><td>p3 "Certifications"</td><td><span class="badge ok">Confirmed</span></td><td>Matches issuer public database (source [n])</td></tr>
+      <tr><td>Supplying a German customer since 2024</td><td>p5 "Customers"</td><td><span class="badge warn">Unverified</span></td><td>No public source found; supplier self-declared only</td></tr>
+    </table>
+    <p class="note">Product confirmation: the document highlights A / B / C; given the target market and application, the product under review is <b>X</b> (confirmed with user).</p>
+       Badges: Confirmed (ok) / Partially consistent (warn) / Contradicted (bad) / Unverified (warn, "self-declared only").
+  -->
+  {{DOC_VERIFY}}
+
+  <h2>4. Perbandingan bukti kualiti dan pematuhan ({{QUALITY_SOURCE_NAME}})</h2>
+  <p>{{QUALITY_INTRO}}</p>
+  <!-- Example: target product XX, target market EU; evidence sources: EU Safety Gate + FCC ID database + Amazon DE reviews;
+       benchmarks: A, B, C (same HS chapter / same target market / price band +/-20%), 3-year window. -->
+  <!-- QUALITY_TABLE: 4-5 columns. Sample row:
+    <table>
+      <tr><th>Object</th><th>Alerts / recalls (3 yrs)</th><th>Required cert coverage</th><th>Platform rating (n)</th><th>Conclusion</th></tr>
+      <tr><td><b>Target supplier</b></td><td>1 (not concerning this product)</td><td>4/6 = 67%</td><td>4.3 (n=182)</td><td>Gap: WEEE registration</td></tr>
+      <tr><td>Benchmark A</td><td>0</td><td>6/6 = 100%</td><td>4.5 (n=341)</td><td>--</td></tr>
+    </table>
+  -->
+  {{QUALITY_TABLE}}
+  <!-- QUALITY_CHART: only when >= 2 comparables and data available; width = value / max * 100%;
+       add target class to the target row. -->
+  {{QUALITY_CHART}}
+  <p class="note">Nota metodologi: {{QUALITY_CAVEAT}}</p>
+  <!-- Must include: (1) platform reviews and alert counts are not failure rates; (2) regulatory intensity differs
+       across markets so cross-country counts are not directly comparable; (3) sample-size flags. -->
+
+  <h2>5. Skor kelayakan dan butiran mengikut dimensi</h2>
+  <!-- SCORE_TABLE: five columns, one row per dimension in fixed order:
+       Price (20) / Export capability (15) / Delivery & MOQ (15) / Certifications (10) /
+       Responsiveness (15) / Commission cooperation (15) / Samples (5) / Subjective rating (5).
+       For direct-purchase mode, commission weight is 0 and reallocated to price/cert; note this below the table. -->
+  {{SCORE_TABLE}}
+  <p class="note">{{SCORE_ADVICE}}</p>
+
+  <h2>6. Penemuan utama</h2>
+  <!-- FINDINGS: 3-7 <li> items, each one conclusion with source numbers (see Section 8). -->
+  {{FINDINGS}}
+
+  <h2>7. Kriteria penyingkiran, isyarat risiko dan perkara terbuka</h2>
+  <!-- WATCHLIST: four blocks:
+       (1) G1-G7 gate status (Pass / Pending / Fail) and whether G7 is disabled in direct-purchase mode;
+       (2) risk level and its evidence;
+       (3) data gaps (certificate validity, certificate holder, exact HS code, current policy position);
+       (4) recommended next steps (request original certificates and verify with issuer / samples and third-party inspection / confirm duties with broker / on-site audit).
+  -->
+  {{WATCHLIST}}
+
+  <h2>8. Sumber</h2>
+  <!-- SOURCES: ordered list, each item: [n] Title - URL (accessed date). Policy sources must say "checked on report date". -->
+  {{SOURCES}}
+
+  <footer>
+    Laporan ini berdasarkan maklumat awam dan maklumat yang diberikan pengguna, dan hanya untuk penilaian awal pembekal rentas sempadan. Ia bukan dasar keputusan pembelian, audit tapak, atau pengesahan kesahan sijil. Amaran awam, penarikan balik produk dan ulasan platform tidak sama dengan kadar kerosakan. Peraturan, duti kastam dan keperluan pensijilan mesti disahkan semula daripada sumber rasmi pada tarikh laporan dan sekali lagi sebelum membuat pesanan. Semua data utama boleh dikesan melalui pautan sumber di bahagian 8.
+  </footer>
+
+</div>
+</body>
+</html>
